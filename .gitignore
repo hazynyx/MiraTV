@@ -1,5 +1,6 @@
-# Android TV build outputs & signing keys
+# Android TV & Android Sender build outputs & signing keys
 tv/build/
+android-sender/build/
 tv/*.apk
 tv/*.jks
 tv/*.dpapi

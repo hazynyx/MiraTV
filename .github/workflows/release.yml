@@ -38,13 +38,20 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "sdkmanager install failed" }
           }
 
-      - name: Run TV unit tests
+      - name: Run TV & Android Sender unit tests
         shell: powershell
-        run: .\tv\tests\run-tests.ps1
+        run: |
+          .\tv\tests\run-tests.ps1
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .\android-sender\tests\run-tests.ps1
 
       - name: Build Android TV APK
         shell: powershell
         run: .\tv\build.ps1
+
+      - name: Build Android Phone Sender APK
+        shell: powershell
+        run: .\android-sender\build.ps1
 
       - name: Build Windows Sender EXE
         shell: powershell
@@ -56,6 +63,7 @@ jobs:
           name: MiraTV-artifacts
           path: |
             tv/build/miratv.apk
+            android-sender/build/miratv-sender.apk
             sender/bin/MiraTV-Sender.exe
 
       - name: Publish GitHub Release
@@ -65,4 +73,5 @@ jobs:
           generate_release_notes: true
           files: |
             tv/build/miratv.apk
+            android-sender/build/miratv-sender.apk
             sender/bin/MiraTV-Sender.exe

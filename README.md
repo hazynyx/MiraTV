@@ -39,6 +39,7 @@ MiraTV runs a **dual-mode Miracast Sink** on the TV:
 ## Project Layout
 
 - `tv/` — Dependency-free Android TV APK (`com.hazynyx.miratv`), built using Android SDK build-tools only (`tv/build.ps1`), plus 32 plain-Java unit tests (`tv/tests/run-tests.ps1`).
+- `android-sender/` — Lightweight native Android phone sender APK (`com.hazynyx.miratvsender`) with a **Quick Settings notification panel tile**, `MediaProjection` hardware H.264 capture, and Android 10+ `AudioPlaybackCapture` system audio.
 - `sender/` — Standalone Windows 11 Miracast LAN sender (`MiraTV-Sender.cs`, `build-sender.ps1`, `cast.ps1`), compiled via built-in `.NET Framework csc.exe` and powered by `ffmpeg`.
 
 ---
@@ -64,4 +65,7 @@ Options:
 .\sender\cast.ps1 -Ip 192.168.1.128 -Fps 60 -Bitrate 12
 .\sender\bin\MiraTV-Sender.exe --fps 60 --bitrate 12 --codec h264
 ```
-Press `Ctrl+C` on your laptop or `Back` on the TV remote to stop casting.
+### 3. Cast from Android Phone (Redmi / Any Android 10+ Phone)
+Install `miratv-sender.apk` on your phone (from Releases or `.\android-sender\build.ps1`):
+- Swipe down your notification / Quick Settings panel, tap **Edit**, and drag the **MiraTV** tile into your panel (or use **Pin Quick Settings Tile** inside the app on Android 13+).
+- Tap the **MiraTV** Quick Settings tile (or **Cast Screen** in the app) to mirror your phone screen and internal audio directly to your TV.

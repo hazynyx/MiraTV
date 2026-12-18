@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MiraTV Cast</string>
+    <string name="tile_label">MiraTV</string>
+    <string name="subtitle">Direct screen &amp; audio cast to MiraTV</string>
+    <string name="status_idle">Ready</string>
+    <string name="status_discovering">Finding MiraTV…</string>
+    <string name="status_connecting">Connecting to %1$s…</string>
+    <string name="status_casting">Casting to %1$s</string>
+    <string name="status_error">Error: %1$s</string>
+    <string name="btn_cast">Cast Screen</string>
+    <string name="btn_stop">Stop Casting</string>
+    <string name="btn_find">Scan</string>
+    <string name="btn_add_tile">Pin Quick Settings Tile</string>
+    <string name="tile_hint">Quick Settings: swipe down, tap Edit, and drag “MiraTV” into your panel.</string>
+    <string name="notif_channel">MiraTV Casting</string>
+    <string name="notif_title">Casting to MiraTV</string>
+    <string name="notif_text">Streaming screen to %1$s</string>
+    <string name="notif_stop">Stop</string>
+</resources>
