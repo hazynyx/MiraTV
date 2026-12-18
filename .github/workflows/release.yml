@@ -22,13 +22,21 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android 34 platform & build-tools
-        shell: pwsh
+      - name: Ensure Android 34 platform & build-tools
+        shell: powershell
         run: |
-          echo "y" | sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          $sdk = $env:ANDROID_HOME
+          if (-not $sdk) { $sdk = $env:ANDROID_SDK_ROOT }
+          if (-not $sdk -or -not (Test-Path $sdk)) { $sdk = "C:\Android\android-sdk" }
+          Write-Host "Using Android SDK at: $sdk"
+          echo "ANDROID_HOME=$sdk" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          if (-not (Test-Path "$sdk\platforms\android-34\android.jar") -or -not (Test-Path "$sdk\build-tools\34.0.0\d8.bat")) {
+            $sdkmgr = Get-ChildItem $sdk -Filter "sdkmanager.bat" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+            if (-not $sdkmgr) { throw "sdkmanager.bat not found under $sdk" }
+            "y`ny`ny`ny`ny`ny`n" | & $sdkmgr --licenses | Out-Null
+            & $sdkmgr "platforms;android-34" "build-tools;34.0.0"
+            if ($LASTEXITCODE -ne 0) { throw "sdkmanager install failed" }
+          }
 
       - name: Run TV unit tests
         shell: powershell
