@@ -38,12 +38,14 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "sdkmanager install failed" }
           }
 
-      - name: Run TV & Android Sender unit tests
+      - name: Run TV, Android Sender & Linux Sender unit tests
         shell: powershell
         run: |
           .\tv\tests\run-tests.ps1
           if ($LASTEXITCODE -ne 0) { exit 1 }
           .\android-sender\tests\run-tests.ps1
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -m unittest discover -s .\linux-sender\tests -v
 
       - name: Build Android TV APK
         shell: powershell
@@ -57,6 +59,12 @@ jobs:
         shell: powershell
         run: .\sender\build-sender.ps1
 
+      - name: Package Linux Sender bundle
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force -Path .\linux-sender\build | Out-Null
+          tar -czf .\linux-sender\build\miratv-sender-linux.tar.gz -C .\linux-sender miratv-sender.py cast.sh install.sh miratv-sender.desktop.in
+
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -65,6 +73,7 @@ jobs:
             tv/build/miratv.apk
             android-sender/build/miratv-sender.apk
             sender/bin/MiraTV-Sender.exe
+            linux-sender/build/miratv-sender-linux.tar.gz
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -75,3 +84,4 @@ jobs:
             tv/build/miratv.apk
             android-sender/build/miratv-sender.apk
             sender/bin/MiraTV-Sender.exe
+            linux-sender/build/miratv-sender-linux.tar.gz

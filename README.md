@@ -40,6 +40,7 @@ MiraTV runs a **dual-mode Miracast Sink** on the TV:
 
 - `tv/` — Dependency-free Android TV APK (`com.hazynyx.miratv`), built using Android SDK build-tools only (`tv/build.ps1`), plus 32 plain-Java unit tests (`tv/tests/run-tests.ps1`).
 - `android-sender/` — Lightweight native Android phone sender APK (`com.hazynyx.miratvsender`) with a **Quick Settings notification panel tile**, `MediaProjection` hardware H.264 capture, and Android 10+ `AudioPlaybackCapture` system audio.
+- `linux-sender/` — Zero-dependency Python 3 Linux sender (`miratv-sender.py`) supporting **X11** (`ffmpeg x11grab` + VAAPI/NVENC/QSV/x264 + PulseAudio) and **Wayland** (XDG ScreenCast Portal + PipeWire + GStreamer), plus a desktop launcher (`install.sh`).
 - `sender/` — Standalone Windows 11 Miracast LAN sender (`MiraTV-Sender.cs`, `build-sender.ps1`, `cast.ps1`), compiled via built-in `.NET Framework csc.exe` and powered by `ffmpeg`.
 
 ---
@@ -69,3 +70,12 @@ Options:
 Install `miratv-sender.apk` on your phone (from Releases or `.\android-sender\build.ps1`):
 - Swipe down your notification / Quick Settings panel, tap **Edit**, and drag the **MiraTV** tile into your panel (or use **Pin Quick Settings Tile** inside the app on Android 13+).
 - Tap the **MiraTV** Quick Settings tile (or **Cast Screen** in the app) to mirror your phone screen and internal audio directly to your TV.
+
+### 4. Cast from Linux (X11 & Wayland)
+Requires `python3` and `ffmpeg` (for X11) or `gst-launch-1.0` + `python3-gi` + PipeWire (for Wayland):
+```bash
+./linux-sender/cast.sh
+# Or install CLI + desktop launcher:
+./linux-sender/install.sh
+miratv-sender
+```

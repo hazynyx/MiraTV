@@ -1,6 +1,9 @@
-# Android TV & Android Sender build outputs & signing keys
+# Android TV, Android Sender & Linux Sender build outputs & signing keys
 tv/build/
 android-sender/build/
+linux-sender/build/
+__pycache__/
+*.pyc
 tv/*.apk
 tv/*.jks
 tv/*.dpapi

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=MiraTV Cast
+Comment=Cast Linux desktop and system audio to MiraTV
+Exec=@EXEC@
+Icon=video-display
+Terminal=true
+Categories=AudioVideo;Network;
+Keywords=miracast;cast;screen;mirror;tv;
