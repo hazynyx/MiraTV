@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same mark as docs/images/icon.svg (two arcs and a dot), scaled from 96 to 108. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108"
+                android:startColor="#FF3D8BFF" android:endColor="#FF7B4DFF" />
+        </aapt:attr>
+    </path>
+    <group android:scaleX="1.125" android:scaleY="1.125">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:strokeLineCap="round"
+            android:pathData="M22,44a38,38 0 0 1 52,0 M32,55a24,24 0 0 1 32,0" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M42.5,68a5.5,5.5 0 1 0 11,0a5.5,5.5 0 1 0 -11,0z" />
+    </group>
+</vector>
