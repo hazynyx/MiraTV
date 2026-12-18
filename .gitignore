@@ -1,0 +1,24 @@
+# Android TV build outputs & signing keys
+tv/build/
+tv/*.apk
+tv/*.jks
+tv/*.dpapi
+*.apk
+*.dex
+*.class
+*.jks
+*.dpapi
+tv-ip.txt
+
+# Windows sender build outputs
+sender/bin/
+sender/*.exe
+sender/*.pdb
+
+# IDE & OS
+.idea/
+.gradle/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
