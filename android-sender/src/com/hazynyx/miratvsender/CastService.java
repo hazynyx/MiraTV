@@ -15,7 +15,9 @@ import android.media.projection.MediaProjection;
 import android.media.projection.MediaProjectionManager;
 import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.util.Log;
 
@@ -102,7 +104,7 @@ public final class CastService extends Service {
                         stopSelf();
                     }
                 }
-            }, null);
+            }, new Handler(Looper.getMainLooper()));
 
             CastState.update(this, CastState.CONNECTING, "", null);
             String tvIp = TvDiscovery.findTvIp(this, CastState.savedIp(this));

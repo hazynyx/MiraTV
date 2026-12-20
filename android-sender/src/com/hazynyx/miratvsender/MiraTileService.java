@@ -1,5 +1,6 @@
 package com.hazynyx.miratvsender;
 
+import android.app.PendingIntent;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -29,7 +30,13 @@ public final class MiraTileService extends TileService {
             CastService.stopCasting(this);
         } else {
             Intent i = new Intent(this, CastRequestActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivityAndCollapse(i);
+            if (Build.VERSION.SDK_INT >= 34) {
+                PendingIntent pi = PendingIntent.getActivity(
+                        this, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                startActivityAndCollapse(pi);
+            } else {
+                startActivityAndCollapse(i);
+            }
         }
         updateTile();
     }
