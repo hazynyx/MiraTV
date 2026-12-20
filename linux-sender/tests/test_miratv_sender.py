@@ -41,12 +41,30 @@ class LinuxSenderTests(unittest.TestCase):
 
         def mock_sink() -> None:
             conn, _ = srv.accept()
+            conn.settimeout(5.0)
+            rx = ""
             with conn:
                 def recv_msg() -> str:
-                    buf = ""
-                    while "\r\n\r\n" not in buf:
-                        buf += conn.recv(4096).decode("utf-8")
-                    return buf
+                    nonlocal rx
+                    while True:
+                        idx = rx.find("\r\n\r\n")
+                        if idx >= 0:
+                            head = rx[:idx]
+                            cl = 0
+                            for line in head.split("\r\n"):
+                                if ":" in line:
+                                    k, v = line.split(":", 1)
+                                    if k.strip().lower() == "content-length" and v.strip().isdigit():
+                                        cl = int(v.strip())
+                            total = idx + 4 + cl
+                            if len(rx) >= total:
+                                msg = rx[:total]
+                                rx = rx[total:]
+                                return msg
+                        chunk = conn.recv(4096)
+                        if not chunk:
+                            raise EOFError("unexpected EOF in mock_sink")
+                        rx += chunk.decode("utf-8")
 
                 def cseq(msg: str) -> str:
                     for line in msg.split("\r\n"):
@@ -88,6 +106,7 @@ class LinuxSenderTests(unittest.TestCase):
         t.start()
 
         cli = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        cli.settimeout(5.0)
         cli.connect(("127.0.0.1", port))
         try:
             sess = miratv_sender.RtspSession(cli, "127.0.0.1")
@@ -95,6 +114,7 @@ class LinuxSenderTests(unittest.TestCase):
             self.assertEqual(rtp_port, 19444)
         finally:
             cli.close()
+            t.join(timeout=5.0)
             srv.close()
 
 
