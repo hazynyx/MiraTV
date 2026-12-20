@@ -34,8 +34,10 @@
             android:name=".CastRequestActivity"
             android:exported="false"
             android:excludeFromRecents="true"
+            android:finishOnTaskLaunch="true"
             android:launchMode="singleInstance"
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+            android:taskAffinity=""
+            android:theme="@style/Theme.MiraOverlay" />
 
         <service
             android:name=".CastService"

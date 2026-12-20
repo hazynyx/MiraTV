@@ -41,6 +41,9 @@ final class CastState {
     static String savedIp(Context ctx) { return prefs(ctx).getString("tv_ip", ""); }
     static void saveIp(Context ctx, String ip) { prefs(ctx).edit().putString("tv_ip", ip == null ? "" : ip.trim()).apply(); }
 
+    static String savedName(Context ctx) { return prefs(ctx).getString("tv_name", ""); }
+    static void saveName(Context ctx, String name) { prefs(ctx).edit().putString("tv_name", name == null ? "" : name.trim()).apply(); }
+
     static boolean is1080p(Context ctx) { return prefs(ctx).getBoolean("hd_1080p", true); }
     static void set1080p(Context ctx, boolean v) { prefs(ctx).edit().putBoolean("hd_1080p", v).apply(); }
 

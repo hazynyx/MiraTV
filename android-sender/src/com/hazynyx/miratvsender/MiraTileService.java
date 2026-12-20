@@ -25,18 +25,14 @@ public final class MiraTileService extends TileService {
 
     @Override public void onClick() {
         super.onClick();
-        int st = CastState.getState();
-        if (st == CastState.CASTING || st == CastState.CONNECTING) {
-            CastService.stopCasting(this);
+        Intent i = new Intent(this, CastRequestActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+        if (Build.VERSION.SDK_INT >= 34) {
+            PendingIntent pi = PendingIntent.getActivity(
+                    this, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            startActivityAndCollapse(pi);
         } else {
-            Intent i = new Intent(this, CastRequestActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            if (Build.VERSION.SDK_INT >= 34) {
-                PendingIntent pi = PendingIntent.getActivity(
-                        this, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                startActivityAndCollapse(pi);
-            } else {
-                startActivityAndCollapse(i);
-            }
+            startActivityAndCollapse(i);
         }
         updateTile();
     }
