@@ -450,10 +450,16 @@ namespace MiraTVSender
         public void RunUntilClosed(Func<bool> shouldStop)
         {
             _ns.ReadTimeout = 500;
+            DateTime lastKeepalive = DateTime.UtcNow;
             while (!shouldStop() && !_teardownReceived)
             {
                 try
                 {
+                    if ((DateTime.UtcNow - lastKeepalive).TotalSeconds >= 20)
+                    {
+                        lastKeepalive = DateTime.UtcNow;
+                        SendRequest("GET_PARAMETER", "rtsp://localhost/wfd1.0", "Session: 12345678\r\n", null);
+                    }
                     if (!_ns.DataAvailable)
                     {
                         Thread.Sleep(100);

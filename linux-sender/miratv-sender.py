@@ -240,7 +240,15 @@ class RtspSession:
 
     def pump_until_stopped(self, stop_event: threading.Event) -> None:
         self.sock.settimeout(0.3)
+        last_keepalive = time.monotonic()
         while not stop_event.is_set() and not self.teardown_received:
+            now = time.monotonic()
+            if now - last_keepalive >= 20.0:
+                last_keepalive = now
+                try:
+                    self._send_request("GET_PARAMETER", "rtsp://localhost/wfd1.0", "Session: 12345678\r\n")
+                except OSError:
+                    break
             try:
                 msg = self._read_next_message()
             except socket.timeout:

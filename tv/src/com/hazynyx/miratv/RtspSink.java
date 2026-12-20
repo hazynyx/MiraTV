@@ -38,6 +38,7 @@ final class RtspSink {
     private ServerSocket tcpServer;
     private volatile Socket rtpSocket;
     private volatile boolean closed;
+    private volatile long lastRtpMs;
     private boolean tcp;
 
     private volatile int srcSsrc;
@@ -71,8 +72,19 @@ final class RtspSink {
             out = socket.getOutputStream();
             RtspText messages = new RtspText();
             byte[] buf = new byte[8192];
-            int n;
-            while (!closed && (n = in.read(buf)) > 0) {
+            while (!closed) {
+                int n;
+                try {
+                    n = in.read(buf);
+                } catch (SocketTimeoutException ste) {
+                    long lastPkt = lastRtpMs;
+                    if (lastPkt > 0 && System.currentTimeMillis() - lastPkt < 15000) {
+                        request("GET_PARAMETER", url, null);
+                        continue;
+                    }
+                    throw ste;
+                }
+                if (n <= 0) break;
                 for (RtspText.Message m : messages.feed(buf, n)) {
                     if (!handle(m.head, m.body)) return;
                 }
@@ -191,6 +203,7 @@ final class RtspSink {
 
         void packet(byte[] b, int len) {
             long now = System.currentTimeMillis();
+            lastRtpMs = now;
             packets++;
             bytes += len;
             if (len >= 12) {

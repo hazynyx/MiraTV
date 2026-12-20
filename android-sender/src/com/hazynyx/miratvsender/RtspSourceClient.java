@@ -28,6 +28,7 @@ final class RtspSourceClient {
     private int cseq = 1;
     private int rtpPort = 19000;
     private volatile boolean closed;
+    private volatile Thread keepaliveThread;
 
     private RtspSourceClient(Socket socket) throws IOException {
         this.socket = socket;
@@ -103,11 +104,30 @@ final class RtspSourceClient {
         }, "rtsp-ctrl");
         t.setDaemon(true);
         t.start();
+
+        Thread ka = new Thread(new Runnable() {
+            @Override public void run() {
+                try {
+                    while (!closed) {
+                        Thread.sleep(20000);
+                        if (closed) break;
+                        sendRequest("GET_PARAMETER", "rtsp://localhost/wfd1.0", "Session: 12345678\r\n", null);
+                    }
+                } catch (InterruptedException ignored) {
+                } catch (IOException ignored) {
+                    if (!closed && cb != null) cb.onRemoteTeardown();
+                }
+            }
+        }, "rtsp-keepalive");
+        keepaliveThread = ka;
+        ka.setDaemon(true);
+        ka.start();
     }
 
     synchronized void close() {
         if (closed) return;
         closed = true;
+        if (keepaliveThread != null) keepaliveThread.interrupt();
         try {
             sendRequest("TEARDOWN", "rtsp://" + localIp + "/wfd1.0/streamid=0", "Session: 12345678\r\n", null);
         } catch (IOException ignored) { }
